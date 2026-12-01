@@ -190,18 +190,14 @@ namespace PiedrasCastillo.UI.Forms
 
         private void VerificarConexionInicial()
         {
-            try
-            {
-                using var conn = ConexionDB.ObtenerConexion();
-                conn.Open();
-                lblEstadoConexion.Text = $"● Conectado a BD: {conn.Database} ({conn.DataSource})";
-                lblEstadoConexion.ForeColor = Color.FromArgb(25, 135, 84);
-            }
-            catch (Exception ex)
-            {
-                lblEstadoConexion.Text = $"● Error SQL: {ex.Message}";
-                lblEstadoConexion.ForeColor = Color.FromArgb(220, 53, 69);
-            }
+            Cursor = Cursors.WaitCursor;
+            var (ok, mensaje) = ConexionDB.InicializarBaseDatosAutomatica();
+            Cursor = Cursors.Default;
+
+            lblEstadoConexion.Text = $"● {mensaje}";
+            lblEstadoConexion.ForeColor = ok
+                ? Color.FromArgb(25, 135, 84)
+                : Color.FromArgb(220, 53, 69);
         }
 
         private void BtnConfigServidor_Click(object? sender, EventArgs e)

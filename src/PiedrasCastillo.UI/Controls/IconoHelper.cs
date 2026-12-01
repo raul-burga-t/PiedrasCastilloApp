@@ -10,17 +10,26 @@ namespace PiedrasCastillo.UI.Controls
 
         private static string? ResolverRutaImagen()
         {
-            string baseDir = @"D:\Informatica-clases\ProyectoBD\PiedrasCastilloApp\iconos";
-            string[] candidatos =
+            // Sube carpetas desde bin\Debug\net8.0-windows hasta la raíz de PiedrasCastilloApp
+            DirectoryInfo? dir = new DirectoryInfo(AppContext.BaseDirectory);
+            while (dir != null)
             {
-                Path.Combine(baseDir, "icon.jpeg"),
-                Path.Combine(baseDir, "icon.jpg"),
-                Path.Combine(baseDir, "icon.png"),
-                Path.Combine(baseDir, "icon.ico"),
-                Path.Combine(baseDir, "icon")
-            };
-
-            return candidatos.FirstOrDefault(File.Exists);
+                string carpetaIconos = Path.Combine(dir.FullName, "iconos");
+                if (Directory.Exists(carpetaIconos))
+                {
+                    string[] candidatos =
+                    {
+                        Path.Combine(carpetaIconos, "icon.jpeg"),
+                        Path.Combine(carpetaIconos, "icon.jpg"),
+                        Path.Combine(carpetaIconos, "icon.png"),
+                        Path.Combine(carpetaIconos, "icon.ico")
+                    };
+                    string? encontrado = candidatos.FirstOrDefault(File.Exists);
+                    if (encontrado != null) return encontrado;
+                }
+                dir = dir.Parent;
+            }
+            return null;
         }
 
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
@@ -36,9 +45,7 @@ namespace PiedrasCastillo.UI.Controls
                     if (ruta == null) return;
 
                     if (ruta.EndsWith(".ico", StringComparison.OrdinalIgnoreCase))
-                    {
                         _iconoCache = new Icon(ruta);
-                    }
                     else
                     {
                         using var img = Image.FromFile(ruta);
@@ -48,16 +55,9 @@ namespace PiedrasCastillo.UI.Controls
                         DestroyIcon(hIcon);
                     }
                 }
-
-                if (_iconoCache != null)
-                {
-                    formulario.Icon = _iconoCache;
-                }
+                if (_iconoCache != null) formulario.Icon = _iconoCache;
             }
-            catch
-            {
-                // Si la ruta no existe en otra PC, continúa sin interrumpir la app
-            }
+            catch { }
         }
 
         public static Image? ObtenerLogo()
@@ -67,17 +67,11 @@ namespace PiedrasCastillo.UI.Controls
                 if (_logoCache == null)
                 {
                     string? ruta = ResolverRutaImagen();
-                    if (ruta != null)
-                    {
-                        _logoCache = Image.FromFile(ruta);
-                    }
+                    if (ruta != null) _logoCache = Image.FromFile(ruta);
                 }
                 return _logoCache;
             }
-            catch
-            {
-                return null;
-            }
+            catch { return null; }
         }
     }
 }
