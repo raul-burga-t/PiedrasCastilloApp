@@ -9,6 +9,7 @@ namespace PiedrasCastillo.UI.Forms
     public class FrmConsultaRapida : Form
     {
         private readonly ConsultaReporte _consulta;
+        private readonly string _tituloMostrado;
         private readonly ConsultaService _consultaService = new();
 
         private DataGridView dgvResultados = null!;
@@ -20,9 +21,10 @@ namespace PiedrasCastillo.UI.Forms
         private DateTimePicker dtpHasta = null!;
         private Panel pnlFiltros = null!;
 
-        public FrmConsultaRapida(ConsultaReporte consulta)
+        public FrmConsultaRapida(ConsultaReporte consulta, string? tituloPersonalizado = null)
         {
             _consulta = consulta;
+            _tituloMostrado = string.IsNullOrWhiteSpace(tituloPersonalizado) ? consulta.Titulo : tituloPersonalizado;
             InicializarComponentes();
             IconoHelper.AplicarIcono(this);
             Ejecutar();
@@ -30,7 +32,7 @@ namespace PiedrasCastillo.UI.Forms
 
         private void InicializarComponentes()
         {
-            Text = $"Piedras Castillo - {_consulta.Titulo}";
+            Text = $"Piedras Castillo - {_tituloMostrado}";
             Size = new Size(1050, 620);
             StartPosition = FormStartPosition.CenterParent;
             BackColor = Color.FromArgb(245, 247, 250);
@@ -46,7 +48,7 @@ namespace PiedrasCastillo.UI.Forms
 
             lblTitulo = new Label
             {
-                Text = _consulta.Titulo,
+                Text = _tituloMostrado,
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI", 14F, FontStyle.Bold),
                 AutoSize = true,

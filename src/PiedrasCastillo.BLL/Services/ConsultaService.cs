@@ -77,7 +77,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "BAS-04",
                     Categoria = "Básica",
-                    Titulo = "4. Tipos de piedra con más de 5 líneas cotizadas",
+                    Titulo = "1. Tipos de piedra con más de 5 líneas cotizadas",
                     Descripcion = "Variedades de piedra más solicitadas en detalles de cotización (HAVING COUNT > 5).",
                     SqlQuery = @"
                         SELECT v.tipo_piedra, COUNT(*) AS lineas_cotizadas, SUM(d.cantidad) AS cantidad_total
@@ -91,7 +91,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "BAS-05",
                     Categoria = "Básica",
-                    Titulo = "5. Estadísticas de pagos por método y moneda",
+                    Titulo = "6. Estadísticas de pagos por método y moneda",
                     Descripcion = "Cantidad, suma, promedio, mínimo y máximo de pagos agrupados por método y moneda.",
                     SqlQuery = @"
                         SELECT metodo, moneda, COUNT(*) AS num_pagos,
@@ -121,7 +121,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "BAS-07",
                     Categoria = "Básica",
-                    Titulo = "7. Vendedores con más de 3 órdenes y total cobrado en PEN",
+                    Titulo = "10. Vendedores con más de 3 órdenes y total cobrado en PEN",
                     Descripcion = "Desempeño de vendedores con más de 3 órdenes de venta pagadas en soles.",
                     SqlQuery = @"
                         SELECT ve.nombres + ' ' + ve.apellidos AS vendedor,
@@ -184,7 +184,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "ADV-01",
                     Categoria = "Avanzada",
-                    Titulo = "1. Clientes con cotizaciones por estado (JOIN Supertipo/Subtipo)",
+                    Titulo = "9. Clientes con cotizaciones por estado (JOIN Supertipo/Subtipo)",
                     Descripcion = "Lista clientes naturales y jurídicos con cotizaciones en el estado elegido (por defecto APROBADA para mostrar registros).",
                     RequiereParametroEstado = true,
                     EstadoPorDefecto = "APROBADA",
@@ -207,7 +207,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "ADV-02",
                     Categoria = "Avanzada",
-                    Titulo = "2. Recaudación por Orden de Venta y Proyecto (Último trimestre registrado)",
+                    Titulo = "5. Recaudación por Orden de Venta y Proyecto (Último trimestre registrado)",
                     Descripcion = "Convierte pagos en USD a PEN usando el tipo de cambio de la cotización en los últimos 3 meses registrados.",
                     SqlQuery = @"
                         SELECT 
@@ -252,7 +252,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "ADV-04",
                     Categoria = "Avanzada",
-                    Titulo = "4. Ranking de servicios más cotizados (ROW_NUMBER)",
+                    Titulo = "12. Ranking de servicios más cotizados (ROW_NUMBER)",
                     Descripcion = "Top 10 servicios técnicos más cotizados por monto total en soles usando funciones de ventana.",
                     SqlQuery = @"
                         WITH servicios_cotizados AS (
@@ -277,7 +277,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "ADV-05",
                     Categoria = "Avanzada",
-                    Titulo = "5. Saldo pendiente por Orden de Venta (vw_Contrato_Resumen)",
+                    Titulo = "11. Saldo pendiente por Orden de Venta (vw_Contrato_Resumen)",
                     Descripcion = "Control de cobranzas: subtotal, descuento, adelanto pactado, pagado y saldo por cobrar.",
                     SqlQuery = @"
                         SELECT cr.codigo AS codigo_cotizacion,
@@ -297,7 +297,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "ADV-06",
                     Categoria = "Avanzada",
-                    Titulo = "6. Clientes naturales con pagos acumulados > S/ 10,000",
+                    Titulo = "4. Clientes naturales con pagos acumulados > S/ 10,000",
                     Descripcion = "Subconsulta correlacionada que suma todos los abonos de proyectos por cliente natural.",
                     SqlQuery = @"
                         SELECT cl.id_cliente, cn.dni,
@@ -319,7 +319,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "ADV-07",
                     Categoria = "Avanzada",
-                    Titulo = "7. Clientes recurrentes (más de 1 preproyecto con EXISTS)",
+                    Titulo = "3. Clientes recurrentes (más de 1 preproyecto con EXISTS)",
                     Descripcion = "Subconsulta correlacionada con EXISTS para detectar clientes con múltiples solicitudes.",
                     SqlQuery = @"
                         SELECT cl.id_cliente,
@@ -341,7 +341,7 @@ namespace PiedrasCastillo.BLL.Services
                 {
                     Codigo = "ADV-08",
                     Categoria = "Avanzada",
-                    Titulo = "8. Ranking y cuota de mercado por Vendedor (RANK OVER)",
+                    Titulo = "7. Ranking y cuota de mercado por Vendedor (RANK OVER)",
                     Descripcion = "Calcula el puesto y porcentaje de participación en ingresos de cada vendedor.",
                     SqlQuery = @"
                         SELECT CONCAT(v.nombres, ' ', v.apellidos) AS vendedor,
