@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PiedrasCastillo.BLL/PiedrasCastillo.BLL.csproj" />
+  <Project Path="PiedrasCastillo.DAL/PiedrasCastillo.DAL.csproj" />
+  <Project Path="PiedrasCastillo.Entities/PiedrasCastillo.Entities.csproj" />
+  <Project Path="PiedrasCastillo.UI/PiedrasCastillo.UI.csproj" />
+</Solution>
